@@ -40,11 +40,16 @@ public class PackagesController : ControllerBase, IPackagesApi
     {
         var newPackage = await _packageService.CreateAsync(request);
         
-        // Тоже добавляем ссылки к созданному объекту
         var resource = _assembler.ToResource(newPackage);
         
-        // CreatedAtAction теперь использует ссылку из самого ресурса
         return CreatedAtAction(nameof(GetPackageById), new { id = newPackage.Id }, resource);
+    }
+    [HttpGet]
+    public async Task<IActionResult> GetAllPackages([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
+    {
+        var pagedList = await _packageService.GetAllAsync(pageNumber, pageSize);
+        var resource = _assembler.ToCollectionResource(pagedList, nameof(GetAllPackages));
+        return Ok(resource);
     }
     
 }

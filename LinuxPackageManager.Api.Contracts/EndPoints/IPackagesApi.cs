@@ -16,4 +16,7 @@ public interface IPackagesApi
     [SwaggerResponse(StatusCodes.Status201Created, "Пакет успешно создан", typeof(PackageResponse))]
     [SwaggerResponse(StatusCodes.Status400BadRequest, "Невалидный запрос", typeof(StatusResponse))]
     Task<IActionResult> CreatePackage(CreatePackageRequest request);
+    
+    [HttpGet(Name = nameof(GetAllPackages))] 
+    Task<IActionResult> GetAllPackages([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10);
 }

@@ -7,4 +7,5 @@ public interface IPackageService
     Task<PackageResponse?>GetByIdAsync(long id);
     
     Task<PackageResponse?> CreateAsync(CreatePackageRequest request);
+    Task<PagedList<PackageResponse>> GetAllAsync(int pageNumber, int pageSize);
 }
