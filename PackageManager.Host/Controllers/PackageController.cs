@@ -12,10 +12,12 @@ namespace LinuxPackageManager.Host.Controllers;
 public class PackagesController : ControllerBase, IPackagesApi
 {
     private readonly IPackageService _packageService;
+    private readonly PackageResourceAssembler _assembler;
 
-    public PackagesController(IPackageService packageService)
+    public PackagesController(IPackageService packageService, PackageResourceAssembler assembler)
     {
         _packageService = packageService;
+        _assembler = assembler;
     }
     
     [HttpGet("{id:long}")]
@@ -28,7 +30,9 @@ public class PackagesController : ControllerBase, IPackagesApi
             return NotFound(new StatusResponse("error", $"Пакет с ID {id} не найден"));
         }
         
-        return Ok(package);
+        var resource = _assembler.ToResource(package);
+        
+        return Ok(resource);
     }
 
     [HttpPost]
@@ -36,6 +40,11 @@ public class PackagesController : ControllerBase, IPackagesApi
     {
         var newPackage = await _packageService.CreateAsync(request);
         
-        return CreatedAtAction(nameof(GetPackageById), new { id = newPackage.Id }, newPackage);
+        // Тоже добавляем ссылки к созданному объекту
+        var resource = _assembler.ToResource(newPackage);
+        
+        // CreatedAtAction теперь использует ссылку из самого ресурса
+        return CreatedAtAction(nameof(GetPackageById), new { id = newPackage.Id }, resource);
     }
+    
 }
