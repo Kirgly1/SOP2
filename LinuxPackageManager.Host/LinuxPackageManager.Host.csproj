@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <RootNamespace>PackageManager.Host</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\LinuxPackageManager.Api.Contracts\LinuxPackageManager.Api.Contracts.csproj" />
+      <ProjectReference Include="..\LinuxPackageManager.Application\LinuxPackageManager.Application.csproj" />
+      <ProjectReference Include="..\LinuxPackageManager.Domain\LinuxPackageManager.Domain.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="HotChocolate" Version="16.0.0-p.8.16" />
+      <PackageReference Include="HotChocolate.AspNetCore" Version="16.0.0-p.8.16" />
+      <PackageReference Include="HotChocolate.Data.EntityFramework" Version="16.0.0-p.8.16" />
+      <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.4" />
+    </ItemGroup>
+
+</Project>

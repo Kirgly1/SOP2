@@ -13,6 +13,6 @@ public record CreatePackageRequest(
     string Architecture,
     
     [Required(ErrorMessage = "Repository ID can't be empty")]
-    string RepositoryId
+    long RepositoryId
     
     );

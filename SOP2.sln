@@ -1,6 +1,6 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PackageManager.Host", "PackageManager.Host\PackageManager.Host.csproj", "{FA4F82FD-59B5-43F0-B101-AFCE6BB8642F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinuxPackageManager.Host", "LinuxPackageManager.Host\LinuxPackageManager.Host.csproj", "{FA4F82FD-59B5-43F0-B101-AFCE6BB8642F}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinuxPackageManager.Domain", "LinuxPackageManager.Domain\LinuxPackageManager.Domain.csproj", "{85C90663-AF78-4C41-8132-A04649B1B86F}"
 EndProject
