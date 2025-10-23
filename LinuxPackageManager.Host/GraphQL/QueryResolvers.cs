@@ -2,7 +2,7 @@ using HotChocolate;
 using LinuxPackageManager.Api.Contracts.Dto;
 using LinuxPackageManager.Application;
 using Microsoft.EntityFrameworkCore;
-namespace PackageManager.Host.GraphQL;
+namespace LinuxPackageManager.Host.GraphQL;
 
 public class QueryResolvers
 {

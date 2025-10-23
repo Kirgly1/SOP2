@@ -44,11 +44,13 @@ public class PackagesController : ControllerBase, IPackagesApi
         
         return CreatedAtAction(nameof(GetPackageById), new { id = newPackage.Id }, resource);
     }
-    [HttpGet]
+    [HttpGet(Name = nameof(IPackagesApi.GetAllPackages))] 
     public async Task<IActionResult> GetAllPackages([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
     {
         var pagedList = await _packageService.GetAllAsync(pageNumber, pageSize);
-        var resource = _assembler.ToCollectionResource(pagedList, nameof(GetAllPackages));
+        
+        var resource = _assembler.ToCollectionResource(pagedList, nameof(IPackagesApi.GetAllPackages));
+        
         return Ok(resource);
     }
     
