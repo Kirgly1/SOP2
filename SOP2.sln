@@ -8,6 +8,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinuxPackageManager.Api.Con
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinuxPackageManager.Application", "LinuxPackageManager.Application\LinuxPackageManager.Application.csproj", "{B1069C14-41EA-4FB6-A4D9-8D1BDEDCC093}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinuxPackageManager.Events", "LinuxPackageManager.Events\LinuxPackageManager.Events.csproj", "{3EA1CD23-3E38-49C7-AEB2-8CFB6E1FA8B8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinuxPackageManager.AuditService", "LinuxPackageManager.AuditService\LinuxPackageManager.AuditService.csproj", "{FBE6DBD1-C6F9-447B-BF82-7D16BA7E7154}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -30,5 +34,13 @@ Global
 		{B1069C14-41EA-4FB6-A4D9-8D1BDEDCC093}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B1069C14-41EA-4FB6-A4D9-8D1BDEDCC093}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B1069C14-41EA-4FB6-A4D9-8D1BDEDCC093}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3EA1CD23-3E38-49C7-AEB2-8CFB6E1FA8B8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3EA1CD23-3E38-49C7-AEB2-8CFB6E1FA8B8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3EA1CD23-3E38-49C7-AEB2-8CFB6E1FA8B8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3EA1CD23-3E38-49C7-AEB2-8CFB6E1FA8B8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FBE6DBD1-C6F9-447B-BF82-7D16BA7E7154}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FBE6DBD1-C6F9-447B-BF82-7D16BA7E7154}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FBE6DBD1-C6F9-447B-BF82-7D16BA7E7154}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FBE6DBD1-C6F9-447B-BF82-7D16BA7E7154}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
