@@ -14,11 +14,21 @@
     </ItemGroup>
 
     <ItemGroup>
+      <PackageReference Include="Google.Protobuf" Version="3.33.1" />
+      <PackageReference Include="Grpc.AspNetCore" Version="2.71.0" />
+      <PackageReference Include="Grpc.Tools" Version="2.76.0">
+        <PrivateAssets>all</PrivateAssets>
+        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      </PackageReference>
       <PackageReference Include="HotChocolate" Version="16.0.0-p.8.16" />
       <PackageReference Include="HotChocolate.AspNetCore" Version="16.0.0-p.8.16" />
       <PackageReference Include="HotChocolate.Data.EntityFramework" Version="16.0.0-p.8.16" />
       <PackageReference Include="MassTransit.RabbitMQ" Version="8.5.5" />
       <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.4" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Protobuf Include="..\LinuxPackageManager.Api.Contracts\Protos\packages.proto" GrpcServices="Server" Link="Protos\packages.proto" />
     </ItemGroup>
 
 </Project>
