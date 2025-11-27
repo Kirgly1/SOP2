@@ -14,7 +14,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinuxPackageManager.AuditSe
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinuxPackageManager.StatisticsService", "LinuxPackageManager.StatisticsService\LinuxPackageManager.StatisticsService.csproj", "{5D9AFF1A-82D6-4AF5-9F07-813A8BA2EEC1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinuxPackageManager.GrpcClient", "LinuxPackageManager.GrpcClient\LinuxPackageManager.GrpcClient.csproj", "{A9869511-5434-4F39-8F4E-A801C3C0290E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinuxPackageManager.AnalyticsService", "LinuxPackageManager.AnalyticsService\LinuxPackageManager.AnalyticsService.csproj", "{A9869511-5434-4F39-8F4E-A801C3C0290E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
