@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WebSocket demo</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        #messages { border: 1px solid #ccc; padding: 10px; height: 300px; overflow-y: scroll; }
+        .log { color: gray; font-size: 0.8em; }
+        .msg { color: blue; font-weight: bold; }
+    </style>
+</head>
+
+<body>
+<h2>Live Notifications</h2>
+<div id="status">Status: Disconnected</div>
+<div id="messages"></div>
+<script src="signalr.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -16,6 +16,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinuxPackageManager.Statist
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinuxPackageManager.AnalyticsService", "LinuxPackageManager.AnalyticsService\LinuxPackageManager.AnalyticsService.csproj", "{A9869511-5434-4F39-8F4E-A801C3C0290E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinuxPackageManager.NotificationService", "LinuxPackageManager.NotificationService\LinuxPackageManager.NotificationService.csproj", "{604D96F8-34D4-4EA0-85EA-C6BC8FE6D116}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -54,5 +56,9 @@ Global
 		{A9869511-5434-4F39-8F4E-A801C3C0290E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A9869511-5434-4F39-8F4E-A801C3C0290E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A9869511-5434-4F39-8F4E-A801C3C0290E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{604D96F8-34D4-4EA0-85EA-C6BC8FE6D116}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{604D96F8-34D4-4EA0-85EA-C6BC8FE6D116}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{604D96F8-34D4-4EA0-85EA-C6BC8FE6D116}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{604D96F8-34D4-4EA0-85EA-C6BC8FE6D116}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
