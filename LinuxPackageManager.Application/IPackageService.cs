@@ -8,4 +8,6 @@ public interface IPackageService
     
     Task<PackageResponse?> CreateAsync(CreatePackageRequest request);
     Task<PagedList<PackageResponse>> GetAllAsync(int pageNumber, int pageSize);
+    
+    Task<bool> DeleteAsync(long id);
 }

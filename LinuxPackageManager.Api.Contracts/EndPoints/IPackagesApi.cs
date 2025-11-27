@@ -19,4 +19,9 @@ public interface IPackagesApi
     
     [HttpGet(Name = nameof(GetAllPackages))] 
     Task<IActionResult> GetAllPackages([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10);
+    
+    [SwaggerOperation(Summary = "Удалить пакет по ID")]
+    [SwaggerResponse(StatusCodes.Status204NoContent, "Пакет успешно удален")]
+    [SwaggerResponse(StatusCodes.Status404NotFound, "Пакет не найден")]
+    Task<IActionResult> DeletePackage([FromRoute] long id);
 }

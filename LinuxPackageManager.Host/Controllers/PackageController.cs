@@ -54,4 +54,15 @@ public class PackagesController : ControllerBase, IPackagesApi
         return Ok(resource);
     }
     
+    [HttpDelete("{id:long}", Name = nameof(IPackagesApi.DeletePackage))]
+    public async Task<IActionResult> DeletePackage([FromRoute] long id)
+    {
+        var success = await _packageService.DeleteAsync(id);
+        if (!success)
+        {
+            return NotFound();
+        }
+        return NoContent();
+    }
+    
 }
