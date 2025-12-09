@@ -1,6 +1,5 @@
-
 document.addEventListener("DOMContentLoaded", function() {
-    
+
     const statusDiv = document.getElementById('status');
     const messagesDiv = document.getElementById('messages');
 
@@ -13,45 +12,58 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     const connection = new signalR.HubConnectionBuilder()
-        .withUrl("https://localhost:7125/ws/notifications")
+        .withUrl("https://localhost:7125/ws/notifications") // Путь теперь совпадает с Program.cs
         .withAutomaticReconnect()
         .withKeepAliveInterval(15000)
         .build();
+    
     connection.on("ReceiveMessage", (message) => {
         log(`Получено: ${message}`, 'msg');
     });
     
+    connection.on("ReceiveRatingNotification", (data) => {
+        console.log("Получено событие рейтинга:", data);
+        showNotification(data);
+    });
+
     connection.onreconnecting(error => {
         statusDiv.textContent = 'Status: Reconnecting...';
         statusDiv.style.color = 'orange';
-        log('Соединение потеряно. Попытка переподключения...');
     });
 
     connection.onreconnected(connectionId => {
         statusDiv.textContent = 'Status: Connected';
         statusDiv.style.color = 'green';
-        log('Соединение восстановлено.');
     });
 
     connection.onclose(error => {
         statusDiv.textContent = 'Status: Disconnected';
         statusDiv.style.color = 'red';
-        log('Соединение закрыто.');
     });
 
     async function start() {
         try {
             await connection.start();
-            console.assert(connection.state === signalR.HubConnectionState.Connected);
             statusDiv.textContent = 'Status: Connected';
             statusDiv.style.color = 'green';
             log('Соединение установлено');
         } catch (err) {
-            console.assert(connection.state === signalR.HubConnectionState.Disconnected);
             log(`Ошибка подключения: ${err}`);
         }
     }
+    
+    function showNotification(data) {
+        const div = document.createElement('div');
+        div.className = `notification verdict-${data.verdict}`;
+
+        div.innerHTML = `
+            <strong>Пользователь ID: ${data.userId}</strong><br>
+            Рейтинг рассчитан: <b>${data.score}</b><br>
+            Вердикт: ${data.verdict}
+        `;
+        
+        messagesDiv.prepend(div);
+    }
 
     start();
-
 });
