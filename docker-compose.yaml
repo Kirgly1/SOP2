@@ -24,7 +24,7 @@ services:
   prometheus:
     image: prom/prometheus
     volumes:
-      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:Z
     ports:
       - "9090:9090"
     networks:
@@ -36,13 +36,10 @@ services:
       dockerfile: LinuxPackageManager.Host/Dockerfile
     environment:
       - ASPNETCORE_HTTP_PORTS=8080
-      # RabbitMq:Host -> RabbitMq__Host
       - RabbitMq__Host=rabbitmq
-      # Zipkin:Endpoint -> Zipkin__Endpoint
       - Zipkin__Endpoint=http://zipkin:9411/api/v2/spans
-      # GrpcClient:AnalyticsAddress -> GrpcClient__AnalyticsAddress
-      # Используем http и внутренний порт 8080, так как analytics-service в той же сети
       - GrpcClient__AnalyticsAddress=http://analytics-service:8080
+      - ASPNETCORE_ENVIRONMENT=Development
     ports:
       - "5000:8080"
     depends_on:
@@ -59,7 +56,8 @@ services:
       dockerfile: LinuxPackageManager.AnalyticsService/Dockerfile
     environment:
       - ASPNETCORE_HTTP_PORTS=8080
-      - Kestrel__Endpoints__Http__Protocols=Http2 # Принудительно HTTP/2 для gRPC
+      - Kestrel__Endpoints__Http__Url=http://+:8080
+      - Kestrel__Endpoints__Http__Protocols=Http1AndHttp2
     ports:
       - "5001:8080"
     networks:
@@ -86,7 +84,6 @@ services:
       context: .
       dockerfile: LinuxPackageManager.AuditService/Dockerfile
     environment:
-      # Worker service не слушает HTTP, но для метрик Prometheus порт нужен
       - ASPNETCORE_HTTP_PORTS=8080
       - RabbitMq__Host=rabbitmq
       - Zipkin__Endpoint=http://zipkin:9411/api/v2/spans

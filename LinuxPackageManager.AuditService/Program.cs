@@ -1,39 +1,23 @@
 using LinuxPackageManager.AuditService;
+using LinuxPackageManager.Events;
 using MassTransit;
-using LinuxPackageManager.Events; 
+using Microsoft.AspNetCore.Builder;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
-using OpenTelemetry.Trace;
 
-var builder = Host.CreateApplicationBuilder(args);
+var builder = WebApplication.CreateBuilder(args);
 
-var serviceName = builder.Environment.ApplicationName; 
-
+var serviceName = "AuditService";
 builder.Services.AddOpenTelemetry()
     .ConfigureResource(resource => resource.AddService(serviceName))
-    .WithTracing(tracing =>
-    {
-        tracing
-            .AddAspNetCoreInstrumentation()
-            .AddHttpClientInstrumentation()
-            .AddGrpcClientInstrumentation()
-            .AddSource("MassTransit"); 
-
-        tracing.AddZipkinExporter(zipkin =>
-        {
-            var zipkinUrl = builder.Configuration["Zipkin:Endpoint"] ?? "http://localhost:9411/api/v2/spans";
-            zipkin.Endpoint = new Uri(zipkinUrl);
-        });
-    })
     .WithMetrics(metrics =>
     {
         metrics
             .AddAspNetCoreInstrumentation()
-            .AddHttpClientInstrumentation()
             .AddRuntimeInstrumentation();
-
         metrics.AddPrometheusExporter();
     });
+
 builder.Services.AddMassTransit(x =>
 {
     x.AddConsumer<PackageCreatedConsumer>();
@@ -43,22 +27,26 @@ builder.Services.AddMassTransit(x =>
     x.UsingRabbitMq((context, cfg) =>
     {
         var rabbitHost = builder.Configuration["RabbitMq:Host"] ?? "localhost";
-
+        
         cfg.Host(rabbitHost, "/", h => {
             h.Username("guest");
             h.Password("guest");
         });
         
+        cfg.UseMessageRetry(r => r.Interval(3, TimeSpan.FromSeconds(5)));
+
         cfg.ReceiveEndpoint("audit-service-user-rated", e =>
         {
             e.ConfigureConsumer<UserRatedConsumer>(context);
 
-            e.Bind<UserRatedEvent>();
+            e.Bind<UserRatedEvent>(); 
         });
 
         cfg.ConfigureEndpoints(context);
     });
 });
 
-var host = builder.Build();
-host.Run();
+var app = builder.Build();
+app.UseOpenTelemetryPrometheusScrapingEndpoint();
+
+app.Run();
