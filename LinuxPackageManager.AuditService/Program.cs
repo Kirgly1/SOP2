@@ -7,15 +7,13 @@ using OpenTelemetry.Resources;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var serviceName = "AuditService";
 builder.Services.AddOpenTelemetry()
-    .ConfigureResource(resource => resource.AddService(serviceName))
+    .ConfigureResource(resource => resource.AddService("AuditService"))
     .WithMetrics(metrics =>
     {
-        metrics
-            .AddAspNetCoreInstrumentation()
+        metrics.AddAspNetCoreInstrumentation()
             .AddRuntimeInstrumentation();
-        metrics.AddPrometheusExporter();
+        metrics.AddPrometheusExporter(); 
     });
 
 builder.Services.AddMassTransit(x =>
@@ -27,7 +25,6 @@ builder.Services.AddMassTransit(x =>
     x.UsingRabbitMq((context, cfg) =>
     {
         var rabbitHost = builder.Configuration["RabbitMq:Host"] ?? "localhost";
-        
         cfg.Host(rabbitHost, "/", h => {
             h.Username("guest");
             h.Password("guest");
@@ -38,7 +35,6 @@ builder.Services.AddMassTransit(x =>
         cfg.ReceiveEndpoint("audit-service-user-rated", e =>
         {
             e.ConfigureConsumer<UserRatedConsumer>(context);
-
             e.Bind<UserRatedEvent>(); 
         });
 
@@ -47,6 +43,7 @@ builder.Services.AddMassTransit(x =>
 });
 
 var app = builder.Build();
+
 app.UseOpenTelemetryPrometheusScrapingEndpoint();
 
 app.Run();
